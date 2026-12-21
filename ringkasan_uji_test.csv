@@ -1,0 +1,3 @@
+Model,Akurasi total,Akurasi Segar,Akurasi Tidak Segar
+efficientnetb0,0.9655172413793104,1.0,0.9230769230769231
+cnn_scratch,0.5517241379310345,0.875,0.15384615384615385
