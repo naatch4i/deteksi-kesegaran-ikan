@@ -18,29 +18,27 @@ import streamlit as st
 from PIL import Image, ImageOps
 
 # ============================================================ KONFIGURASI
-IMG = 224                                   # harus sama dengan notebook
+IMG = 224                                   
 MODEL_PATH = "model_kesegaran_ikan.keras"
 CLASSES_PATH = "class_names.json"
 CAMPUS = "Universitas Jabal Ghafur"
 TEAM = [("Naatasya Chaizura", "22105111067"), ("Cut Nursilul", "23105111103")]
 MAX_HISTORY = 24
-RING_LEN = 339.29                           # keliling lingkaran SVG (r = 54)
+RING_LEN = 339.29                         
 
 FACTS = [
-    "Mata ikan segar jernih dan menonjol; mata keruh dan cekung tanda mutu menurun.",
-    "Insang ikan segar berwarna merah cerah, bukan cokelat atau pucat.",
-    "Daging ikan segar elastis: bekas tekanan jari cepat kembali seperti semula.",
-    "Bau ikan segar netral seperti air laut; bau amis menyengat atau amonia tanda mulai busuk.",
-    "SNI 2729:2013 menilai kesegaran dari mata, insang, lendir, daging, bau, dan tekstur.",
-    "Menyimpan ikan dengan es menjaga mutunya lebih lama karena memperlambat bakteri pembusuk.",
-]
+  "Mata: Ikan segar punya mata cembung, bening, dan jernih; ikan tidak segar tampak keruh, redup, dan cekung."
+  "Insang: Ikan segar berwarna merah cerah hingga merah tua dengan lendir tipis bening; ikan tidak segar cenderung pucat, kecokelatan, keabuan, atau berlendir pekat."
+  "Tekstur daging: Ikan segar padat dan elastis (cepat kembali saat ditekan); ikan tidak segar lembek, mudah hancur, dan seratnya rapuh."
+  "Kulit & sisik: Ikan segar berkilau dengan sisik menempel kuat; ikan tidak segar kusam, kering/pecah, dan sisik mudah rontok."
+  "Aroma: Ikan segar berbau khas laut atau jenis ikannya secara ringan; ikan tidak segar berbau amis menyengat, asam, atau busuk."
 
 COMPARE = [  # (parameter, ciri segar, ciri tidak segar)
-    ("👁️ Mata", "Jernih, cembung, menonjol", "Keruh, cekung, tenggelam"),
-    ("🫧 Insang", "Merah cerah, bau segar", "Cokelat/abu-abu, berlendir keruh"),
-    ("⊹ ࣪ ˖ Kulit & lendir", "Mengkilap, lendir tipis bening", "Kusam, lendir tebal dan keruh"),
-    ("🥩 Daging", "Elastis, padat, melekat pada tulang", "Lembek, bekas tekan lama pulih"),
-    ("👃 Bau", "Segar, khas laut", "Amis tajam, asam, amonia"),
+    ("👁️ Mata", "Cembung, utuh, dan jernih dengan pupil hitam cerah mengilat", "Cekung (tenggelam) dan keruh, tampak suram keabu-abuan"),
+    ("𓆡 Insang", "Merah tua cerah dengan lapisan lendir tipis yang transparan", "Pucat, kecokelatan, atau abu-abu, tertutup lendir tebal dan keruh"),
+    ("🐟︎ Kulit & lendir", "Sisik menempel kuat, kulit tampak cerah dan mengilap alami", "Sisik mudah rontok/terlepas, kulit tampak kusam, pudar, dan berlendir berlebih"),
+    ("🥩 Daging", "Elastis, padat, melekat pada tulang", "Lembek, serat otot terlihat mulai hancur atau mudah sobek"),
+    ("👃 Bau", "Segar, khas laut/air tawar", "Amis tajam, berbau busuk (amonia)"),
 ]
 
 st.set_page_config(page_title="Deteksi Kesegaran Ikan", page_icon="🐋", layout="centered")
@@ -246,10 +244,11 @@ def render_hero() -> None:
       <span class="sticker s2">CNN · Deep Learning</span>
       <span class="swim" style="top:22%;animation-duration:15s"><b>🐋</b></span>
       <span class="swim" style="top:58%;animation-duration:22s;animation-delay:-8s"><b>🐠</b></span>
+      <span class="swim" style="top:36%;animation-duration:20s;animation-delay:-5s;"><b>🦈</b></span>
       <span class="swim" style="top:40%;animation-duration:28s;animation-delay:-14s;font-size:1.3rem"><b>🐡</b></span>
       <div class="eyebrow">KELOMPOK 07 · COMPUTER VISION</div>
       <h1>Deteksi Kesegaran Ikan</h1>
-      <p class="tagline"><span class="typing">Segar atau tidak segar?</span></p>
+      <p class="tagline"><span class="typing">Segar atau Tidak Segar?</span></p>
       <p class="sub">Unggah foto ikan dan model CNN langsung menilai kesegarannya dalam hitungan detik.</p>
       <svg class="wave" viewBox="0 0 2400 40" preserveAspectRatio="none">
         <path d="M0 20 Q150 0 300 20 T600 20 T900 20 T1200 20 T1500 20 T1800 20 T2100 20 T2400 20 V40 H0Z" fill="#dff1ff"/>
@@ -265,7 +264,7 @@ def render_team() -> None:
     html(f"""
     <div class="clip">
       <i class="tape t1"></i><i class="tape t2"></i>
-      <h3>📋 TIM PENGEMBANG</h3>
+      <h3>📋 TIM CAPSTONE</h3>
       <div class="row"><span class="k">Kelompok</span><span>07</span></div>
       <div class="row"><span class="k">Kampus</span><span>{CAMPUS}</span></div>
       <div class="row"><span class="k">Topik</span><span>Deteksi Kesegaran Ikan (Klasifikasi CNN)</span></div>
@@ -280,7 +279,7 @@ def arcade(inner: str, state: str = "") -> str:
             '<div class="controls"><div class="joy"></div><div class="btns"><i></i><i></i><i></i><i></i></div></div></div>')
 
 
-IDLE_SCREEN = arcade('<div class="idle"><div class="fish">🐋</div><div class="big">INSERT FISH PHOTO</div>'
+IDLE_SCREEN = arcade('<div class="idle"><div class="fish">🐋🦈🐠</div><div class="big">INSERT FISH PHOTO</div>'
                      '<div class="blink">▶ UNGGAH FOTO / KAMERA UNTUK MULAI</div></div>')
 
 
@@ -315,14 +314,14 @@ def render_stats() -> None:
     fresh = sum(is_fresh(h["label"]) for h in hist)
     html(f'<div class="stats"><div class="stat"><b>{len(hist)}</b>Total deteksi</div>'
          f'<div class="stat" style="animation-delay:.1s"><b>{fresh}</b>Segar ✅</div>'
-         f'<div class="stat" style="animation-delay:.2s"><b>{len(hist) - fresh}</b>Tidak segar ⚠️</div></div>')
+         f'<div class="stat" style="animation-delay:.2s"><b>{len(hist) - fresh}</b>Tidak segar ❎</div></div>')
 
 
 # ============================================================ TAB
 def tab_detect(model, classes, threshold: float, celebrate: bool) -> None:
-    mode = st.radio("Sumber foto", ["📁 Unggah foto", "📷 Kamera"], horizontal=True, label_visibility="collapsed")
+    mode = st.radio("Sumber foto", ["📥 Unggah foto", "📸 Kamera"], horizontal=True, label_visibility="collapsed")
     source = (st.file_uploader("Pilih foto ikan", type=["jpg", "jpeg", "png"], label_visibility="collapsed")
-              if mode.startswith("📁") else st.camera_input("Ambil foto ikan", label_visibility="collapsed"))
+              if mode.startswith("📥") else st.camera_input("Ambil foto ikan", label_visibility="collapsed"))
 
     if source is None:
         html(IDLE_SCREEN)
@@ -345,7 +344,7 @@ def tab_detect(model, classes, threshold: float, celebrate: bool) -> None:
             slot.markdown('<div class="loading"><div class="f">🐋</div><br>Menganalisis foto ikan...</div>',
                           unsafe_allow_html=True)
             probs = model.predict(preprocess(image), verbose=0)[0]
-            time.sleep(0.8)  # jeda singkat agar animasi loading terlihat
+            time.sleep(0.8)  
             slot.empty()
             idx = int(np.argmax(probs))
             st.session_state.results[key] = {"label": classes[idx], "conf": float(probs[idx]), "probs": probs.tolist()}
@@ -365,7 +364,7 @@ def tab_detect(model, classes, threshold: float, celebrate: bool) -> None:
 def tab_guide() -> None:
     st.markdown("#### Cara menilai ikan segar")
     st.caption("Mengacu pada penilaian organoleptik SNI 2729:2013.")
-    cells = ['<div class="h">Parameter</div><div class="h">✅ Segar</div><div class="h b">⚠️ Tidak segar</div>']
+    cells = ['<div class="h">Parameter</div><div class="h">✅ Segar</div><div class="h b">❎ Tidak segar</div>']
     for i, (k, fresh, stale) in enumerate(COMPARE):
         d = f"animation-delay:{0.1 * (i + 1):.1f}s"
         cells.append(f'<div class="k" style="{d}">{k}</div><div style="{d}">{fresh}</div><div style="{d}">{stale}</div>')
@@ -411,7 +410,7 @@ def tab_history() -> None:
         for col, h in zip(st.columns(3), hist[start:start + 3]):
             with col:
                 st.image(h["thumb"])
-                icon = "✅" if is_fresh(h["label"]) else "⚠️"
+                icon = "✅" if is_fresh(h["label"]) else "❎"
                 st.markdown(f"**{icon} {h['label']}** · {h['conf']:.0%} · {h['time']}")
     df = pd.DataFrame([{k: v for k, v in h.items() if k != "thumb"} for h in hist])
     st.dataframe(df.rename(columns={"time": "Waktu", "label": "Hasil", "conf": "Keyakinan"})
@@ -450,7 +449,7 @@ def main() -> None:
         st.stop()
     model, classes = load_model()
 
-    t1, t2, t3, t4 = st.tabs(["🔍 Deteksi", "📖 Panduan", "🧠 Tentang Model", "🕘 Riwayat"])
+    t1, t2, t3, t4 = st.tabs(["🔍 Deteksi", "🔖 Panduan", "🧠 Tentang Model", "🕘 Riwayat"])
     with t1:
         tab_detect(model, classes, threshold, celebrate)
     with t2:
@@ -460,7 +459,7 @@ def main() -> None:
     with t4:
         tab_history()
 
-    html(f'<div class="footer">Dibuat dengan ❤️ oleh Kelompok 07 · {" & ".join(n for n, _ in TEAM)} · {CAMPUS}</div>')
+    html(f'<div class="footer">Dibuat dengan (つ｡˃ ᵕ ˂)つ ❤️️ oleh Kelompok 07 · {" & ".join(n for n, _ in TEAM)} · {CAMPUS}</div>')
 
 
 main()
