@@ -27,11 +27,12 @@ MAX_HISTORY = 24
 RING_LEN = 339.29                         
 
 FACTS = [
-    "Mata Ikan segar punya mata cembung, bening, dan jernih; ikan tidak segar tampak keruh, redup, dan cekung"
-    "Insang Ikan segar berwarna merah cerah hingga merah tua dengan lendir tipis bening; ikan tidak segar cenderung pucat, kecokelatan, keabuan, atau berlendir pekat"
-    "Tekstur daging Ikan segar padat dan elastis (cepat kembali saat ditekan); ikan tidak segar lembek, mudah hancur, dan seratnya rapuh"
-    "Kulit & sisik Ikan segar berkilau dengan sisik menempel kuat; ikan tidak segar kusam, kering/pecah, dan sisik mudah rontok"
+    "Mata Ikan segar punya mata cembung, bening, dan jernih; ikan tidak segar tampak keruh, redup, dan cekung",
+    "Insang Ikan segar berwarna merah cerah hingga merah tua dengan lendir tipis bening; ikan tidak segar cenderung pucat, kecokelatan, keabuan, atau berlendir pekat",
+    "Tekstur daging Ikan segar padat dan elastis (cepat kembali saat ditekan); ikan tidak segar lembek, mudah hancur, dan seratnya rapuh",
+    "Kulit & sisik Ikan segar berkilau dengan sisik menempel kuat; ikan tidak segar kusam, kering/pecah, dan sisik mudah rontok",
     "Aroma Ikan segar berbau khas laut; ikan tidak segar berbau amis menyengat, asam, atau busuk"
+]
 
 COMPARE = [  # (parameter, ciri segar, ciri tidak segar)
     ("👁️ Mata", "Cembung, utuh, dan jernih dengan pupil hitam cerah mengilat", "Cekung (tenggelam) dan keruh, tampak suram keabu-abuan"),
