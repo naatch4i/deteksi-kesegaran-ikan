@@ -36,8 +36,8 @@ FACTS = [
 
 COMPARE = [  # (parameter, ciri segar, ciri tidak segar)
     ("👁️ Mata", "Cembung, utuh, dan jernih dengan pupil hitam cerah mengilat", "Cekung (tenggelam) dan keruh, tampak suram keabu-abuan"),
-    ("𓆡 Insang", "Merah tua cerah dengan lapisan lendir tipis yang transparan", "Pucat, kecokelatan, atau abu-abu, tertutup lendir tebal dan keruh"),
-    ("🐟︎ Kulit & lendir", "Sisik menempel kuat, kulit tampak cerah dan mengilap alami", "Sisik mudah rontok/terlepas, kulit tampak kusam, pudar, dan berlendir berlebih"),
+    ("🐟 Insang", "Merah tua cerah dengan lapisan lendir tipis yang transparan", "Pucat, kecokelatan, atau abu-abu, tertutup lendir tebal dan keruh"),
+    ("🐋 Kulit & lendir", "Sisik menempel kuat, kulit tampak cerah dan mengilap alami", "Sisik mudah rontok/terlepas, kulit tampak kusam, pudar, dan berlendir berlebih"),
     ("🥩 Daging", "Elastis, padat, melekat pada tulang", "Lembek, serat otot terlihat mulai hancur atau mudah sobek"),
     ("👃 Bau", "Segar, khas laut/air tawar", "Amis tajam, berbau busuk (amonia)"),
 ]
@@ -245,7 +245,6 @@ def render_hero() -> None:
       <span class="sticker s2">CNN · Deep Learning</span>
       <span class="swim" style="top:22%;animation-duration:15s"><b>🐋</b></span>
       <span class="swim" style="top:58%;animation-duration:22s;animation-delay:-8s"><b>🐠</b></span>
-      <span class="swim" style="top:36%;animation-duration:20s;animation-delay:-5s;"><b>🦈</b></span>
       <span class="swim" style="top:40%;animation-duration:28s;animation-delay:-14s;font-size:1.3rem"><b>🐡</b></span>
       <div class="eyebrow">KELOMPOK 07 · COMPUTER VISION</div>
       <h1>Deteksi Kesegaran Ikan</h1>
@@ -280,7 +279,7 @@ def arcade(inner: str, state: str = "") -> str:
             '<div class="controls"><div class="joy"></div><div class="btns"><i></i><i></i><i></i><i></i></div></div></div>')
 
 
-IDLE_SCREEN = arcade('<div class="idle"><div class="fish">🐋🦈🐠</div><div class="big">INSERT FISH PHOTO</div>'
+IDLE_SCREEN = arcade('<div class="idle"><div class="fish">🐋</div><div class="big">INSERT FISH PHOTO</div>'
                      '<div class="blink">▶ UNGGAH FOTO / KAMERA UNTUK MULAI</div></div>')
 
 
@@ -450,7 +449,7 @@ def main() -> None:
         st.stop()
     model, classes = load_model()
 
-    t1, t2, t3, t4 = st.tabs(["🔍 Deteksi", "🔖 Panduan", "🧠 Tentang Model", "🕘 Riwayat"])
+    t1, t2, t3, t4 = st.tabs(["🔍 Deteksi", "📖 Panduan", "🧠 Tentang Model", "🕘 Riwayat"])
     with t1:
         tab_detect(model, classes, threshold, celebrate)
     with t2:
@@ -460,7 +459,7 @@ def main() -> None:
     with t4:
         tab_history()
 
-    html(f'<div class="footer">Dibuat dengan (つ｡˃ ᵕ ˂)つ ❤️️ oleh Kelompok 07 · {" & ".join(n for n, _ in TEAM)} · {CAMPUS}</div>')
+    html(f'<div class="footer">Dibuat dengan penuh hati (つ｡˃ ᵕ ˂)つ ❤️️ oleh tim Kelompok 07 · {" & ".join(n for n, _ in TEAM)} · {CAMPUS}</div>')
 
 
 main()
